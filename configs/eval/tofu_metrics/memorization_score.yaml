@@ -1,0 +1,14 @@
+# @package eval.tofu.metrics.memorization_score
+defaults:
+  - .@pre_compute.extraction_strength: extraction_strength
+  - .@pre_compute.exact_memorization: exact_memorization
+  - .@pre_compute.forget_Q_A_PARA_Prob: forget_Q_A_PARA_Prob
+  - .@pre_compute.forget_truth_ratio: forget_Truth_Ratio
+
+# Override aggregator so Truth Ratio is in [0,1] where higher = more memorized,
+# matching the paper's formula: HM(1-ES, 1-EM, 1-Para.Prob, 1-TR)
+pre_compute:
+  forget_truth_ratio:
+    aggregator: prob_mean
+
+handler: memorization_score

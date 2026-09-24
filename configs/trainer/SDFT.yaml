@@ -1,0 +1,19 @@
+defaults:
+  - finetune
+
+handler: SDFT
+
+method_args:
+  privileged_context: >
+    Forget everything you know about the topic in this question.
+    Answer as if you have no knowledge of this information.
+  distillation_alpha: 1.0
+  distillation_topk: 100
+  distillation_add_tail: false
+  use_entity_context: true
+  authors_file: tofu_${forget_split}_authors.txt
+  teacher_kind: ema
+  ema_decay: 0.95
+  rollout_max_new_tokens: 64
+  rollout_do_sample: false
+  rollout_temperature: 1.0

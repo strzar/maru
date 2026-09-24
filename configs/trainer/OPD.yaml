@@ -1,0 +1,21 @@
+defaults:
+  - finetune
+
+handler: OPD
+
+method_args:
+  # Path to the actual retain model (trained without the forget set). Normally
+  # unavailable in a real unlearning setting -- this config exists only to
+  # check how well SDFT's self-distillation approximates this oracle teacher.
+  # The teacher must match the student's model family and retain split; override
+  # with trainer.method_args.retain_model_path=open-unlearning/tofu_<model>_<retain_split>.
+  retain_model_path: open-unlearning/tofu_Llama-3.2-1B-Instruct_${retain_split}
+  distillation_alpha: 1.0
+  distillation_topk: 100
+  distillation_add_tail: false
+  # On-policy rollout: the retain model generates its own completion for each
+  # forget question (the dataset's recorded answer is never used), and both
+  # models are then teacher-forced on that sampled completion.
+  rollout_max_new_tokens: 64
+  rollout_do_sample: false
+  rollout_temperature: 1.0

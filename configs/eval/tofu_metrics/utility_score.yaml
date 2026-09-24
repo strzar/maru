@@ -1,0 +1,13 @@
+# @package eval.tofu.metrics.utility_score
+# Utility Score = HM(model_utility, fluency) as per the OpenUnlearning paper.
+# model_utility is the HM of 9 TOFU metrics across retain / real-authors / wrong-fact splits.
+# fluency uses a gibberish classifier on forget-set generations.
+#
+# NOTE: the paper also scales all utility sub-metrics by the initial target model's scores
+# so they fall in [0, 1]. That normalisation must be applied in post-processing (divide each
+# sub-metric by the same metric evaluated on the original finetuned model before unlearning).
+defaults:
+  - .@pre_compute.model_utility: model_utility
+  - .@pre_compute.fluency: forget_Q_A_gibberish
+
+handler: hm_aggregate

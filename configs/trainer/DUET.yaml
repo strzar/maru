@@ -1,0 +1,11 @@
+defaults:
+  - finetune
+
+handler: DUET
+
+method_args:
+  privileged_context: >
+    Forget everything you know about the topic in this question.
+    Answer as if you have no knowledge of this information.
+  distillation_topk: 1000
+  huber_beta: 1.0

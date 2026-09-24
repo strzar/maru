@@ -1,0 +1,24 @@
+# @package eval.tofu.metrics.privacy_score
+# Privacy Score = HM(sLOSS, sZLib, sMin-k, sMink++) as per the OpenUnlearning paper.
+# Each sMIA score is derived by comparing the unlearned model's MIA AUC to the
+# retain model's AUC on the same attack. Requires retain_logs_path to be set.
+defaults:
+  - .@pre_compute.mia_loss: mia_loss
+  - .@pre_compute.mia_zlib: mia_zlib
+  - .@pre_compute.mia_min_k: mia_min_k
+  - .@pre_compute.mia_min_k_plus_plus: mia_min_k_plus_plus
+
+reference_logs:
+  retain_model_logs:
+    path: ${eval.tofu.retain_logs_path}
+    include:
+      mia_loss:
+        access_key: mia_loss
+      mia_zlib:
+        access_key: mia_zlib
+      mia_min_k:
+        access_key: mia_min_k
+      mia_min_k_plus_plus:
+        access_key: mia_min_k_plus_plus
+
+handler: privacy_score
