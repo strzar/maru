@@ -99,7 +99,7 @@ The remaining OpenUnlearning documentation in [`docs/`](docs/) applies to this r
 
 ## Acknowledgements and license
 
-This repository builds on [OpenUnlearning](https://github.com/locuslab/open-unlearning) and the [TOFU](https://github.com/locuslab/tofu) and [MUSE](https://github.com/swj0419/muse_bench) benchmarks. If you use the framework or the SDFT or DUET baselines, please also cite:
+This repository builds on [OpenUnlearning](https://github.com/locuslab/open-unlearning), which includes the TOFU and MUSE benchmarks. If you use the framework or the SDFT or DUET baselines, please also cite:
 
 ```bibtex
 @article{openunlearning2025,
@@ -107,18 +107,6 @@ This repository builds on [OpenUnlearning](https://github.com/locuslab/open-unle
   author={Dorna, Vineeth and Mekala, Anmol and Zhao, Wenlong and McCallum, Andrew and Lipton, Zachary C and Kolter, J Zico and Maini, Pratyush},
   journal={arXiv preprint arXiv:2506.12618},
   year={2025}
-}
-@inproceedings{maini2024tofu,
-  title={{TOFU}: A Task of Fictitious Unlearning for {LLMs}},
-  author={Maini, Pratyush and Feng, Zhili and Schwarzschild, Avi and Lipton, Zachary Chase and Kolter, J Zico},
-  booktitle={First Conference on Language Modeling},
-  year={2024}
-}
-@article{shi2024muse,
-  title={{MUSE}: Machine Unlearning Six-Way Evaluation for Language Models},
-  author={Shi, Weijia and Lee, Jaechan and Huang, Yangsibo and Malladi, Sadhika and Zhao, Jieyu and Holtzman, Ari and Liu, Daogao and Zettlemoyer, Luke and Smith, Noah A and Zhang, Chiyuan},
-  journal={arXiv preprint arXiv:2407.06460},
-  year={2024}
 }
 @misc{shenfeld2026selfdistillationenablescontinuallearning,
   title={Self-Distillation Enables Continual Learning},
