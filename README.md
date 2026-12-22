@@ -1,6 +1,12 @@
 # Mode-Avoiding Unlearning via Negative-Order Rényi Divergence
 
-This repository contains the code for the paper *Mode-Avoiding Unlearning via Negative-Order Rényi Divergence* (anonymous submission). It implements **MARU** (Mode-Avoiding Rényi Unlearning) and the baselines and evaluation used in the paper, on top of the [OpenUnlearning](https://github.com/locuslab/open-unlearning) framework.
+**Efstratios Zaradoukas<sup>1,2</sup>, Yuxiao Li<sup>1,2</sup>, Davide Gabrielli<sup>3</sup>, Gjergji Kasneci<sup>1,2</sup>**
+
+<sup>1</sup>Technical University of Munich &nbsp; <sup>2</sup>Munich Center for Machine Learning (MCML) &nbsp; <sup>3</sup>Sapienza University of Rome
+
+*Published as a conference paper at ICLR 2027.*
+
+This repository contains the official code for the paper. It implements **MARU** (Mode-Avoiding Rényi Unlearning) and the baselines and evaluation used in the paper, on top of the [OpenUnlearning](https://github.com/locuslab/open-unlearning) framework.
 
 MARU only uses the forget set; it does not need a retain set. It minimises a negative-order (α < 0) Rényi objective between the model being unlearned and a frozen copy of the initial model:
 
@@ -8,7 +14,7 @@ $$
 \mathcal{L}(\theta) = \frac{1}{\alpha - 1}\log\left(\frac{1}{B}\sum_{i=1}^{B}\exp\left(\alpha \log\frac{\pi_\theta(y_i\mid x_i)}{\pi_{\text{ref}}(y_i\mid x_i)}\right)\right), \qquad \alpha < 0
 $$
 
-An optional one-sided clip `clip_c` lower-bounds the log-ratio inside the softmax weighting (`clip_c: null` recovers the exact objective). The implementation is in [`src/trainer/unlearn/maru.py`](src/trainer/unlearn/maru.py) and the default hyper-parameters are in [`configs/trainer/MARU.yaml`](configs/trainer/MARU.yaml).
+An optional one-sided clip `clip_c` lower-bounds each log-ratio at `-clip_c` (the clipped variant of Appendix A.3); `clip_c: null` recovers the exact objective. All main results use `alpha=-1.0` and `clip_c=null`, the defaults. The implementation is in [`src/trainer/unlearn/maru.py`](src/trainer/unlearn/maru.py) and the default hyper-parameters are in [`configs/trainer/MARU.yaml`](configs/trainer/MARU.yaml).
 
 ---
 
@@ -33,15 +39,16 @@ All scripts are meant to be run from the repository root. Outputs (checkpoints a
 
 | Experiment | Script | Model |
 |---|---|---|
-| Main TOFU results (forget01/05/10, all methods) | [`scripts/run_all_methods_tofu.sh`](scripts/run_all_methods_tofu.sh) | Llama-2-7b-chat |
-| Main MUSE results (News, Books) | [`scripts/run_all_methods_muse.sh`](scripts/run_all_methods_muse.sh) | Llama-2-7b |
-| Ablation over α | [`scripts/run_alpha_ablation.sh`](scripts/run_alpha_ablation.sh) | Llama-3.2-1B-Instruct |
-| Joint ablation over α and `clip_c` | [`scripts/run_clip_ablation.sh`](scripts/run_clip_ablation.sh) | Llama-3.2-1B-Instruct |
+| TOFU, all methods, Forget 1/5/10% (Table 1) | [`scripts/run_all_methods_tofu.sh Llama-3.2-1B-Instruct`](scripts/run_all_methods_tofu.sh) | Llama-3.2-1B-Instruct |
+| TOFU at larger scale (Tables 3 and 4) | [`scripts/run_all_methods_tofu.sh Llama-3.2-3B-Instruct`](scripts/run_all_methods_tofu.sh), `... Llama-2-7b-chat-hf` | Llama-3.2-3B-Instruct, Llama-2-7b-chat-hf |
+| MUSE, News and Books (Table 2) | [`scripts/run_all_methods_muse.sh`](scripts/run_all_methods_muse.sh) | Llama-2-7b-hf |
+| α sweep (Figure 3) | [`scripts/run_alpha_ablation.sh`](scripts/run_alpha_ablation.sh) | Llama-3.2-1B-Instruct |
+| Clipping ablation (Figure 5, Appendix B) | [`scripts/run_clip_ablation.sh`](scripts/run_clip_ablation.sh) | Llama-3.2-1B-Instruct |
 | Quick single-GPU run of all methods (TOFU forget10) | [`scripts/run_all_methods_local.sh`](scripts/run_all_methods_local.sh) | Llama-3.2-1B-Instruct |
 
 Evaluation runs automatically at the start and the end of each epoch of unlearning (`do_eval: True` in [`configs/trainer/finetune.yaml`](configs/trainer/finetune.yaml)).
 
-The scripts include example `#SBATCH` directives; they are ignored when a script is run with `bash`. Our experiments used a single GPU with up to 140 GB of host memory. With this budget WGA, NPO and OPD could not be run on MUSE (see the comments in `run_all_methods_muse.sh`).
+The scripts include example `#SBATCH` directives; they are ignored when a script is run with `bash`. Our experiments used a single NVIDIA H200 GPU (140 GB); training times per method are in Appendix C.3 of the paper. With this budget WGA, NPO and OPD could not be run on MUSE (see the comments in `run_all_methods_muse.sh`).
 
 To regenerate the retain-model reference logs yourself instead of downloading them, use [`scripts/eval_retain_models_tofu.sh`](scripts/eval_retain_models_tofu.sh) and [`scripts/eval_retain_models_muse.sh`](scripts/eval_retain_models_muse.sh).
 
@@ -76,8 +83,8 @@ This code is based on OpenUnlearning at commit [`4ad738a`](https://github.com/lo
 **New unlearning methods** (`src/trainer/unlearn/`, `configs/trainer/`)
 - `MARU`: our method.
 - `SDFT`: self-distillation from a privileged-context prompted teacher, adapted to unlearning from [Shenfeld et al., 2026](https://arxiv.org/abs/2601.19897).
-- `OPD`: our on-policy distillation from the actual retain model. This is an oracle, used only as a reference point, since a retain model is not available in real unlearning settings.
-- `DUET`: Distilled Unlearning from an Efficient Teacher.
+- `OPD`: our Off-Policy Distillation from the actual retain model: completions are sampled from the retain model and both models are teacher-forced on them. This is an oracle, used only as a reference point, since a retain model is not available in real unlearning settings.
+- `DUET`: Distilled LLM Unlearning from an Efficiently Contextualized Teacher ([Zhong et al., 2026](https://openreview.net/forum?id=Xa6QRrXrKX)).
 - Shared distillation losses in [`src/trainer/utils.py`](src/trainer/utils.py).
 
 **New evaluation metrics**: `memorization_score`, `utility_score` and `privacy_score` (see above).
@@ -90,9 +97,24 @@ The remaining OpenUnlearning documentation in [`docs/`](docs/) applies to this r
 
 ---
 
+## Citation
+
+If you use MARU or this code, please cite:
+
+```bibtex
+@inproceedings{zaradoukas2027maru,
+  title={Mode-Avoiding Unlearning via Negative-Order R{\'e}nyi Divergence},
+  author={Zaradoukas, Efstratios and Li, Yuxiao and Gabrielli, Davide and Kasneci, Gjergji},
+  booktitle={The Fifteenth International Conference on Learning Representations},
+  year={2027}
+}
+```
+
+---
+
 ## Acknowledgements and license
 
-This repository builds on [OpenUnlearning](https://github.com/locuslab/open-unlearning) and the [TOFU](https://github.com/locuslab/tofu) and [MUSE](https://github.com/swj0419/muse_bench) benchmarks. If you use the framework or the SDFT baseline, please also cite:
+This repository builds on [OpenUnlearning](https://github.com/locuslab/open-unlearning) and the [TOFU](https://github.com/locuslab/tofu) and [MUSE](https://github.com/swj0419/muse_bench) benchmarks. If you use the framework or the SDFT or DUET baselines, please also cite:
 
 ```bibtex
 @article{openunlearning2025,
@@ -121,6 +143,13 @@ This repository builds on [OpenUnlearning](https://github.com/locuslab/open-unle
   archivePrefix={arXiv},
   primaryClass={cs.LG},
   url={https://arxiv.org/abs/2601.19897}
+}
+@inproceedings{zhong2026duet,
+  title={{DUET}: Distilled {LLM} Unlearning from an Efficiently Contextualized Teacher},
+  author={Zhong, Yisheng and Yang, Zhengbang and Zhu, Zhuangdi},
+  booktitle={The Fourteenth International Conference on Learning Representations},
+  year={2026},
+  url={https://openreview.net/forum?id=Xa6QRrXrKX}
 }
 ```
 

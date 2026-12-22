@@ -38,7 +38,8 @@ Links to research papers and resources corresponding to implemented features in 
 | WGA (G-effect)       | Paper[📄](https://arxiv.org/pdf/2502.19301), Code [🐙](https://github.com/tmlr-group/G-effect)                                                                                                     |
 | CE-U (Cross-Entropy unlearning)       | Paper[📄](https://arxiv.org/pdf/2503.01224)                                                                                                     |
 | PDU                  | Paper [📄](https://arxiv.org/abs/2506.05314) |
-| SDFT                 | Paper [📄](https://arxiv.org/abs/2601.19897) |
+| SDFT                 | Paper [📄](https://arxiv.org/abs/2601.19897), TRL trainer [🤗](https://huggingface.co/docs/trl/sdft_trainer) |
+| DUET                 | Paper [📄](https://openreview.net/forum?id=Xa6QRrXrKX) |
 
 
 ---

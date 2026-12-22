@@ -13,7 +13,7 @@ method_args:
   distillation_alpha: 1.0
   distillation_topk: 100
   distillation_add_tail: false
-  # On-policy rollout: the retain model generates its own completion for each
+  # Teacher rollout (off-policy for the student): the retain model generates its own completion for each
   # forget question (the dataset's recorded answer is never used), and both
   # models are then teacher-forced on that sampled completion.
   rollout_max_new_tokens: 64

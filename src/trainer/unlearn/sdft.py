@@ -21,7 +21,9 @@ def _load_authors(path: Path) -> list[str]:
 class SDFT(UnlearnTrainer):
     """SDFT: Self-Distillation Fine-Tuning (Shenfeld et al., 2026), adapted to unlearning.
 
-    Paper: "Self-Distillation Enables Continual Learning", arXiv:2601.19897.
+    Paper: "Self-Distillation Enables Continual Learning" (ICML 2026),
+    arXiv:2601.19897. See also the TRL SDFT trainer:
+    https://huggingface.co/docs/trl/sdft_trainer
 
     The teacher is the model itself (a frozen copy or an EMA of the student)
     prompted with a privileged "forget" context, optionally naming the

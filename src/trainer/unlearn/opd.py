@@ -8,7 +8,10 @@ from trainer.utils import full_distillation_loss, topk_distillation_loss
 
 
 class OPD(UnlearnTrainer):
-    """On-policy distillation from the ideal retain model.
+    """OPD: Off-Policy Distillation from the ideal retain model.
+
+    Off-policy with respect to the student: completions are sampled from the
+    retain model (the teacher), not from the model being unlearned.
 
     For each forget question, a completion is sampled from the real retain
     model (trained without the forget set) -- the question is the only thing

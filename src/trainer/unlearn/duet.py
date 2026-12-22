@@ -8,7 +8,8 @@ from trainer.unlearn.base import UnlearnTrainer
 
 
 class DUET(UnlearnTrainer):
-    """DUET: Distilled Unlearning from an Efficient Teacher (Zhong et al., 2026).
+    """DUET: Distilled LLM Unlearning from an Efficiently Contextualized Teacher
+    (Zhong et al., ICLR 2026, https://openreview.net/forum?id=Xa6QRrXrKX).
 
     Reimplementation of the method's "retain-free" variant within this
     framework. The teacher is a frozen snapshot of the model taken before

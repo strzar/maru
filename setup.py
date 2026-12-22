@@ -7,7 +7,8 @@ with open("requirements.txt") as f:
 setup(
     name="maru",
     version="0.1.0",
-    author="Anonymous Authors",
+    author="Efstratios Zaradoukas, Yuxiao Li, Davide Gabrielli, Gjergji Kasneci",
+    url="https://github.com/strzar/maru",
     description="Mode-Avoiding Unlearning via Negative-Order Renyi Divergence (built on OpenUnlearning).",
     long_description=open("README.md").read(),
     long_description_content_type="text/markdown",
