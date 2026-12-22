@@ -97,21 +97,6 @@ The remaining OpenUnlearning documentation in [`docs/`](docs/) applies to this r
 
 ---
 
-## Citation
-
-If you use MARU or this code, please cite:
-
-```bibtex
-@inproceedings{zaradoukas2027maru,
-  title={Mode-Avoiding Unlearning via Negative-Order R{\'e}nyi Divergence},
-  author={Zaradoukas, Efstratios and Li, Yuxiao and Gabrielli, Davide and Kasneci, Gjergji},
-  booktitle={The Fifteenth International Conference on Learning Representations},
-  year={2027}
-}
-```
-
----
-
 ## Acknowledgements and license
 
 This repository builds on [OpenUnlearning](https://github.com/locuslab/open-unlearning) and the [TOFU](https://github.com/locuslab/tofu) and [MUSE](https://github.com/swj0419/muse_bench) benchmarks. If you use the framework or the SDFT or DUET baselines, please also cite:
